@@ -1,0 +1,12 @@
+{
+  "name": "footix",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Football analysis, parlays and learning engine. Zero dependencies.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test-engine.js && node test-learning.js"
+  },
+  "engines": { "node": ">=22.5" }
+}

@@ -1,0 +1,25 @@
+# Render Blueprint: Dashboard > New > Blueprint > pick your repo.
+# Footix keeps its database in a file, so it needs a persistent disk, and disks need a paid plan (starter is the cheapest).
+# On the free plan the file is wiped on every deploy and restart: remove the `disk:` block and FOOTIX_DB to try it anyway.
+services:
+  - type: web
+    name: footix
+    runtime: node
+    plan: starter
+    buildCommand: npm install --no-audit --no-fund
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: FOOTIX_DB
+        value: /var/data/footix.db
+      - key: ACCESS_PASSWORD     # you type this in the Render dashboard; it is never stored in the repo
+        sync: false
+      - key: FOOTBALL_DATA_KEY   # same: typed in the dashboard
+        sync: false
+    disk:
+      name: footix-data
+      mountPath: /var/data
+      sizeGB: 1

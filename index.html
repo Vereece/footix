@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Footix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Space+Grotesk:wght@400;500&family=Space+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+<div class="wrap">
+
+  <header class="nav">
+    <a class="logo" href="#top">Footix</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#top">Home</a>
+      <a href="#explorer">Explorer</a>
+      <a href="#inspector">Request log</a>
+    </nav>
+    <a class="btn small" href="#connect">API key</a>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Read Any League<br>Follow Every Match</h1>
+      <p class="sub">Tables, fixtures and scorers, straight from the API</p>
+      <a class="btn" href="#connect" id="start">Get Started</a>
+    </div>
+    <svg class="doodle" viewBox="0 0 380 330" role="img" aria-label="Line drawing of a person holding a tablet that shows a football pitch" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <!-- speech bubbles -->
+      <path d="M28 34h58a6 6 0 0 1 6 6v32a6 6 0 0 1-6 6H64l-12 12-2-12H28a6 6 0 0 1-6-6V40a6 6 0 0 1 6-6z"/>
+      <text x="57" y="63" font-size="20" text-anchor="middle">2-1</text>
+      <path d="M124 14h58a6 6 0 0 1 6 6v32a6 6 0 0 1-6 6h-22l-12 12-2-12h-22a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z"/>
+      <circle cx="153" cy="36" r="12"/>
+      <path d="M153 29l6 4-2 7h-8l-2-7z"/>
+      <path d="M156 94h50a6 6 0 0 1 6 6v26a6 6 0 0 1-6 6h-14l-10 10-2-10h-24a6 6 0 0 1-6-6v-26a6 6 0 0 1 6-6z" transform="translate(0 -4)"/>
+      <path d="M170 94h22v8a11 11 0 0 1-22 0z"/>
+      <path d="M170 97h-5v3a5 5 0 0 0 5 5M192 97h5v3a5 5 0 0 1-5 5M181 113v4M174 117h14"/>
+      <!-- person -->
+      <path d="M233 92c-6-20 12-34 28-30 8-14 30-12 36 4 16 2 22 22 10 34"/>
+      <circle cx="265" cy="108" r="34"/>
+      <circle cx="253" cy="106" r="9"/>
+      <circle cx="282" cy="106" r="9"/>
+      <path d="M262 106h11M255 124q11 11 24 0"/>
+      <path d="M254 140v12M278 140v12"/>
+      <path d="M236 158c-22 8-30 32-32 72M296 158c40 12 58 66 54 168M236 158q30 16 60 0"/>
+      <!-- tablet -->
+      <rect x="30" y="175" width="150" height="105" rx="8" stroke-width="3.4"/>
+      <rect x="40" y="185" width="130" height="85" rx="3"/>
+      <rect x="48" y="193" width="114" height="69"/>
+      <path d="M105 193v69M48 213h14v29H48M162 213h-14v29h14"/>
+      <circle cx="105" cy="227.5" r="12"/>
+      <!-- arm and hand -->
+      <path d="M204 226c-12-4-22 2-26 12M204 268c-10 2-18 0-24-6M178 238l-8 8"/>
+      <!-- squiggle -->
+      <path d="M336 90l8-8 8 8 8-8 8 8"/>
+    </svg>
+  </section>
+
+  <section class="connect" id="connect" aria-label="Connect your API key">
+    <label for="key">API key</label>
+    <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Optional if your server already has it in .env">
+    <button class="btn" id="connect-btn" type="button">Connect</button>
+    <p class="note">Best practice: put the key in the .env file so it never reaches the browser. Pasting it here also works. It goes only to your own local server, which adds it as the X-Auth-Token header.</p>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="stats" aria-label="Live numbers">
+    <div class="stat">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M16 10l5 3.6-1.9 5.9h-6.2L11 13.6z"/><path d="M16 4v6M27 12l-6 1.6M24 26l-4.9-6.5M8 26l4.9-6.5M5 12l6 1.6"/></svg>
+      <div class="num" id="s-comps">—</div>
+      <div class="lbl">Competitions</div>
+      <p class="desc" id="d-comps">Connect your key to count them. Source: /competitions</p>
+    </div>
+    <div class="stat">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 5h16v8a8 8 0 0 1-16 0z"/><path d="M8 8H4v3a4 4 0 0 0 4 4M24 8h4v3a4 4 0 0 1-4 4M16 21v5M10 27h12"/></svg>
+      <div class="num" id="s-teams">—</div>
+      <div class="lbl">Teams</div>
+      <p class="desc" id="d-teams">In the competition you pick. Source: standings table</p>
+    </div>
+    <div class="stat">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="7" width="24" height="18" rx="1"/><path d="M16 7v18M4 16h4v0M24 16h4"/><circle cx="16" cy="16" r="4"/></svg>
+      <div class="num" id="s-today">—</div>
+      <div class="lbl">Matches today</div>
+      <p class="desc" id="d-today">Across your plan. Source: /matches</p>
+    </div>
+  </section>
+
+  <div class="bench">
+    <main id="explorer">
+      <div class="panel-head">
+        <h2>Data explorer</h2>
+        <p>Pick a competition and a tab. Each click makes one request, except Compare, which downloads any missing history into the local database once and then predicts from it. The Learning tab shows what the engine has learned from your bets and its own results. Watch it appear in the request log and compare the JSON with what the page shows.</p>
+      </div>
+      <div class="picker">
+        <label for="comp">Competition</label>
+        <select id="comp" disabled><option>Click Connect first</option></select>
+        <button class="btn small" id="refresh" type="button" disabled>Refresh</button>
+      </div>
+      <p class="meta" id="compmeta"></p>
+      <p class="meta" id="dbstat" aria-live="polite"></p>
+      <div class="tabs" role="tablist" aria-label="Data type">
+        <button class="tab" role="tab" aria-selected="true" data-tab="standings" id="t-standings">Standings</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="matches" id="t-matches">Matches</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="scorers" id="t-scorers">Top scorers</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="teams" id="t-teams">Teams</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="compare" id="t-compare">Compare</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="parlays" id="t-parlays">Parlays</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="learning" id="t-learning">Learning</button>
+      </div>
+      <div id="panel" role="tabpanel"><p class="empty">Start the server, then click Connect to load the league table.</p></div>
+    </main>
+
+    <aside class="inspector" id="inspector" aria-label="Request log">
+      <h2>Request log</h2>
+      <p class="hint">Every call this page makes shows up here, newest first. Open one to see the URL, the header sent, and the raw JSON that came back.</p>
+      <p class="quota" id="quota">Free plan: 10 requests per minute. Repeat views are served from a local cache and cost nothing.</p>
+      <form class="try" id="try">
+        <label class="sr" for="custom" style="position:absolute;left:-9999px">Endpoint path</label>
+        <input id="custom" value="/competitions/PL/scorers?limit=5" spellcheck="false" autocomplete="off">
+        <button class="btn small" type="submit">Send</button>
+      </form>
+      <div id="log"><p class="empty">No requests yet. Click Connect and the first call appears here.</p></div>
+    </aside>
+  </div>
+
+  <footer>Data from football-data.org (API v4). Footix is a learning tool and is not affiliated with it.</footer>
+</div>
+
+<script src="rules.js"></script>
+<script src="slip.js"></script>
+<script src="engine.js"></script>
+<script src="odds.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
